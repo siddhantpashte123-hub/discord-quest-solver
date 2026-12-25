@@ -1,0 +1,39 @@
+{
+  "name": "discord-quest-tracker-cli",
+  "version": "1.0.0",
+  "description": "Zero-dependency CLI to track Discord quests and (optionally) replay the enroll / heartbeat / video-progress calls the desktop client sends.",
+  "main": "src/quest-tracker-cli.js",
+  "bin": {
+    "quest-tracker": "src/quest-tracker-cli.js",
+    "discord-quests": "src/quest-tracker-cli.js"
+  },
+  "files": [
+    "src/quest-tracker-cli.js",
+    "README.md",
+    ".env.example"
+  ],
+  "scripts": {
+    "start": "node src/quest-tracker-cli.js",
+    "demo": "node src/quest-tracker-cli.js --demo",
+    "list": "node src/quest-tracker-cli.js --list",
+    "check": "node --check src/quest-tracker-cli.js"
+  },
+  "engines": {
+    "node": ">=16"
+  },
+  "keywords": [
+    "discord",
+    "quests",
+    "discord-quests",
+    "cli",
+    "terminal",
+    "zero-dependency",
+    "nodejs",
+    "vps"
+  ],
+  "type": "commonjs",
+  "license": "MIT",
+  "dependencies": {},
+  "devDependencies": {},
+  "private": false
+}
