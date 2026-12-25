@@ -840,8 +840,14 @@ function describeRequestError(err) {
   if (code === 'ECONNREFUSED') {
     return { message: 'Connection refused by discord.com.', hint: 'A firewall or proxy is blocking the request.' };
   }
-  if (code === 'ETIMEDOUT' || code === 'QUEST_TIMEOUT' || code === 'ECONNRESET') {
+  if (code === 'ETIMEDOUT' || code === 'QUEST_TIMEOUT') {
     return { message: 'The request timed out.', hint: 'Your network is slow or unstable — try again.' };
+  }
+  if (code === 'ECONNRESET' || code === 'EPIPE' || code === 'ECONNABORTED') {
+    return {
+      message: 'The connection to discord.com was closed before the response finished.',
+      hint: 'A firewall, VPN, proxy or antivirus is interfering with HTTPS — try again or switch network.',
+    };
   }
   if (code === 'CERT_HAS_EXPIRED' || code === 'UNABLE_TO_VERIFY_LEAF_SIGNATURE') {
     return { message: 'TLS certificate validation failed.', hint: 'A proxy or antivirus is intercepting HTTPS traffic.' };

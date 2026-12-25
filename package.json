@@ -9,6 +9,7 @@
   },
   "files": [
     "src/quest-tracker-cli.js",
+    "install.sh",
     "README.md",
     ".env.example"
   ],

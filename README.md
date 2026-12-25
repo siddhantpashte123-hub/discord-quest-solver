@@ -50,19 +50,54 @@ anywhere else.
 
 ## 🚀 Installation
 
-### One-liner for a fresh Ubuntu/Debian VPS
+### ⚡ All-in-one installer (Linux, macOS, Windows via WSL/Git Bash)
+
+One command checks for Node.js 16+, installs Node 20 LTS if it is missing, downloads the
+tool, links a `quest-tracker` command and starts it:
 
 ```bash
-sudo apt update && sudo apt install -y git curl && curl -fsSL https://deb.nodesource.com/setup_20.x | sudo -E bash - && sudo apt install -y nodejs && git clone https://github.com/siddhantpashte123-hub/discord-quest-solver.git && cd discord-quest-solver && node src/quest-tracker-cli.js
+curl -fsSL https://raw.githubusercontent.com/siddhantpashte123-hub/discord-quest-solver/main/install.sh | bash
 ```
 
-Already have Node.js 16+? Then it's just:
+Prefer to see what it does first? It is a plain, commented shell script:
+
+```bash
+curl -fsSLO https://raw.githubusercontent.com/siddhantpashte123-hub/discord-quest-solver/main/install.sh
+less install.sh && bash install.sh
+```
+
+Installer options — everything else is passed straight to the CLI:
+
+```bash
+# try the offline demo first (no token needed)
+curl -fsSL https://raw.githubusercontent.com/siddhantpashte123-hub/discord-quest-solver/main/install.sh | bash -s -- --demo
+
+# install somewhere specific, without starting it
+curl -fsSL https://raw.githubusercontent.com/siddhantpashte123-hub/discord-quest-solver/main/install.sh | bash -s -- --dir /opt/discord-quests --no-run
+
+# install AND complete every quest that can be completed
+curl -fsSL https://raw.githubusercontent.com/siddhantpashte123-hub/discord-quest-solver/main/install.sh | bash -s -- --complete all --yes
+```
+
+| Installer flag | Meaning |
+|---|---|
+| `--dir <path>`, `--install-dir <path>` | Where to install (default `~/discord-quest-solver`) |
+| `--branch <name>` | Branch or tag to use (default `main`) |
+| `--update` | Force a fresh `git pull` / re-download |
+| `--no-link` | Do not create `/usr/local/bin/quest-tracker` |
+| `--no-run` | Install only, do not start the CLI |
+| `-h`, `--help` | Installer help |
+
+After installing, `quest-tracker` (or `node ~/discord-quest-solver/src/quest-tracker-cli.js`)
+runs the tool at any time.
+
+### 🧰 Or the plain git clone one-liner
 
 ```bash
 git clone https://github.com/siddhantpashte123-hub/discord-quest-solver.git && cd discord-quest-solver && node src/quest-tracker-cli.js
 ```
 
-### Other install options
+### Manual / other options
 
 ```bash
 # 1. Direct download (single file, nothing else needed)
@@ -352,6 +387,7 @@ token immediately.
 | Garbled characters | Use `--ascii`, or switch to Windows Terminal / iTerm2 / a UTF-8 capable terminal. |
 | `No Discord token found` | Pass a token, set `DISCORD_TOKEN`, or create `.env`. |
 | Hangs with no prompt | stdin is not a TTY (cron, CI). Use `--list` or `--complete … --yes`. |
+| `install.sh` stops at "Node.js 16+" | No supported package manager / no sudo. Install Node 20 from nodejs.org, then re-run. |
 | `Cannot find module 'https'` | Your Node.js is ancient or broken. Install Node 18+ from nodejs.org. |
 
 ---
@@ -363,6 +399,7 @@ discord-quest-solver/
 ├── 📄 README.md                  # This file
 ├── 📄 LICENSE                    # MIT
 ├── 📄 package.json               # zero dependencies, bin entries
+├── 📄 install.sh                 # one-command installer (Node + download + run)
 ├── 📄 .env.example               # copy to .env and paste your token
 ├── 📄 .gitignore                 # .env, node_modules, logs
 └── 📁 src/
